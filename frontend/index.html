@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSupply | Smart Medicine Inventory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">＋</span>
+        <div>
+          <strong>MedSupply</strong>
+          <small>Inventory intelligence</small>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <a class="nav-item active" href="#">
+        ▦ <span>Overview</span>
+      </a>
+
+      <a class="nav-item" href="#inventory">
+        ▤ <span>Medicine inventory</span>
+      </a>
+
+      <a class="nav-item" href="#expiry-intelligence">
+        ◷ <span>Expiry intelligence</span>
+      </a>
+
+      <a class="nav-item" href="#redistribution">
+        ⇄ <span>Stock redistribution</span>
+      </a>
+
+      <a class="nav-item" href="#analytics">
+        ▥ <span>Analytics & charts</span>
+      </a>
+
+      <div class="sidebar-note">
+        <span class="pulse"></span>
+        Local demo mode
+        <small>Cloud deployment comes next</small>
+      </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- HEADER -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PHARMACY MANAGEMENT</p>
+          <h1>Smart inventory overview</h1>
+          <p class="subheading">
+            Track medicine stock, expiry risks and potential wastage.
+          </p>
+        </div>
+
+        <div class="profile">
+          <span class="avatar">MP</span>
+          <div>
+            <strong>My Pharmacy</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </header>
+
+
+      <!-- INVENTORY SUMMARY -->
+      <section class="stats" aria-label="Inventory summary">
+
+        <article class="stat-card">
+          <div class="stat-head">
+            Medicine batches
+            <span class="stat-icon">▤</span>
+          </div>
+          <strong id="total-batches">0</strong>
+          <small>Tracked batches</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head">
+            Total units
+            <span class="stat-icon">▦</span>
+          </div>
+          <strong id="total-units">0</strong>
+          <small>Units in inventory</small>
+        </article>
+
+        <article class="stat-card warning">
+          <div class="stat-head">
+            Expiring soon
+            <span class="stat-icon">◷</span>
+          </div>
+          <strong id="expiring-soon">0</strong>
+          <small>Within 30 days</small>
+        </article>
+
+        <article class="stat-card danger">
+          <div class="stat-head">
+            Low stock
+            <span class="stat-icon">!</span>
+          </div>
+          <strong id="low-stock">0</strong>
+          <small>At or below minimum</small>
+        </article>
+
+      </section>
+
+
+      <!-- EXPIRY INTELLIGENCE -->
+      <section id="expiry-intelligence" class="expiry-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SMART INVENTORY ANALYSIS</p>
+            <h2>Expiry intelligence</h2>
+            <p class="subheading">
+              Identify medicines that need attention before they become waste.
+            </p>
+          </div>
+        </div>
+
+        <section class="stats expiry-stats">
+
+          <article class="stat-card danger">
+            <div class="stat-head">
+              Expired batches
+              <span class="stat-icon">!</span>
+            </div>
+            <strong id="expired-batches">0</strong>
+            <small>
+              <span id="expired-units">0</span> units expired
+            </small>
+          </article>
+
+          <article class="stat-card danger">
+            <div class="stat-head">
+              High risk
+              <span class="stat-icon">⚠</span>
+            </div>
+            <strong id="high-risk-batches">0</strong>
+            <small>
+              <span id="high-risk-units">0</span> units · 7 days
+            </small>
+          </article>
+
+          <article class="stat-card warning">
+            <div class="stat-head">
+              Expiry exposure
+              <span class="stat-icon">◷</span>
+            </div>
+            <strong id="expiring-units">0</strong>
+            <small>Units expiring within 30 days</small>
+          </article>
+
+        </section>
+
+      </section>
+
+
+      <!-- STOCK REDISTRIBUTION -->
+      <section class="redistribution-section" id="redistribution">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SMART STOCK OPTIMIZATION</p>
+            <h2>Stock redistribution</h2>
+            <p class="subheading">
+              Identify pharmacies with surplus stock and pharmacies that need
+              additional medicine.
+            </p>
+          </div>
+
+          <button class="primary-btn" id="refresh-redistribution" type="button">
+            ↻ Refresh recommendations
+          </button>
+        </div>
+
+        <div class="redistribution-summary">
+          <article class="stat-card">
+            <div class="stat-head">
+              Transfer recommendations
+              <span class="stat-icon">⇄</span>
+            </div>
+            <strong id="redistribution-count">0</strong>
+            <small>Suggested stock transfers</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-head">
+              Units recommended
+              <span class="stat-icon">▦</span>
+            </div>
+            <strong id="redistribution-units">0</strong>
+            <small>Total units suggested for transfer</small>
+          </article>
+        </div>
+
+        <article class="panel redistribution-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Transfer recommendations</h2>
+              <p>
+                Suggested transfers based on pharmacy stock levels.
+              </p>
+            </div>
+          </div>
+
+          <div id="redistribution-message" class="redistribution-message">
+            Loading redistribution recommendations...
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>From pharmacy</th>
+                  <th>To pharmacy</th>
+                  <th>Recommended quantity</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+
+              <tbody id="redistribution-rows">
+                <tr>
+                  <td colspan="5" class="empty">
+                    Loading recommendations...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- ANALYTICS DASHBOARD -->
+      <section class="analytics-section" id="analytics">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DATA-DRIVEN INVENTORY</p>
+            <h2>Inventory analytics</h2>
+            <p class="subheading">
+              Visual insights into stock levels and expiry risks.
+            </p>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+
+          <article class="analytics-card">
+            <h3>Stock distribution</h3>
+            <p>Batch status overview</p>
+
+            <div class="chart-container">
+              <canvas id="stockChart"></canvas>
+            </div>
+          </article>
+
+          <article class="analytics-card">
+            <h3>Expiry analysis</h3>
+            <p>Medicine batches by expiry status</p>
+
+            <div class="chart-container">
+              <canvas id="expiryChart"></canvas>
+            </div>
+          </article>
+
+          <article class="analytics-card full-width">
+            <h3>Medicine quantity overview</h3>
+            <p>Available units by medicine</p>
+
+            <div class="chart-container large-chart">
+              <canvas id="quantityChart"></canvas>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- INVENTORY AND ADD FORM -->
+      <section class="content-grid" id="inventory">
+
+        <!-- INVENTORY TABLE -->
+        <article class="panel inventory-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Inventory batches</h2>
+              <p>Review and manage medicine stock.</p>
+            </div>
+
+            <button class="primary-btn" id="show-form">
+              ＋ Add batch
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search medicine or batch..."
+            />
+            <span id="batch-count">0 batches</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine / Batch</th>
+                  <th>Quantity</th>
+                  <th>Expiry date</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody id="medicine-rows">
+                <tr>
+                  <td colspan="5" class="empty">
+                    Loading inventory…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </article>
+
+
+        <!-- ADD MEDICINE FORM -->
+        <aside class="panel form-panel" id="form-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Add medicine batch</h2>
+              <p>Enter details from the package.</p>
+            </div>
+          </div>
+
+          <form id="medicine-form">
+
+            <label>
+              Medicine name
+              <input
+                name="name"
+                placeholder="e.g. Paracetamol 500 mg"
+                required
+              />
+            </label>
+
+            <label>
+              Batch number
+              <input
+                name="batch_number"
+                placeholder="e.g. PCM-2401"
+                required
+              />
+            </label>
+
+            <div class="two-fields">
+
+              <label>
+                Quantity
+                <input
+                  name="quantity"
+                  type="number"
+                  min="0"
+                  value="20"
+                  required
+                />
+              </label>
+
+              <label>
+                Minimum stock
+                <input
+                  name="minimum_stock"
+                  type="number"
+                  min="0"
+                  value="10"
+                  required
+                />
+              </label>
+
+            </div>
+
+            <label>
+              Expiry date
+              <input
+                name="expiry_date"
+                type="date"
+                required
+              />
+            </label>
+
+            <label>
+              Pharmacy name
+              <input
+                name="pharmacy"
+                value="My Pharmacy"
+              />
+            </label>
+
+            <button class="primary-btn full" type="submit">
+              Save medicine batch
+            </button>
+
+            <p
+              class="form-message"
+              id="form-message"
+              role="status"
+            ></p>
+
+          </form>
+
+        </aside>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer>
+        MedSupply <span>•</span> Smart medicine inventory
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
